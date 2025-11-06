@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Remise1</string>
+    <!-- Login screen -->
+    <string name="email_label">Email address</string>
+    <string name="login_button">Login</string>
+    <string name="email_error">Invalid email address</string>
+
+    <!-- Main screen -->
+    <string name="logo_description">Logo HE2B/ESI</string>
+</resources>
