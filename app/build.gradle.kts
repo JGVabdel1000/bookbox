@@ -52,15 +52,11 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.junit.ktx)
 
-    // ✅ Supprimé l’implémentation directe de androidx.junit.ktx
-    // implementation(libs.androidx.junit.ktx)
 
-    // ✅ Tests unitaires
     testImplementation(libs.junit)
     testImplementation(libs.junit.jupiter)
     testImplementation("org.robolectric:robolectric:4.16")
 
-    // ✅ Tests instrumentés Android
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation(platform(libs.androidx.compose.bom))

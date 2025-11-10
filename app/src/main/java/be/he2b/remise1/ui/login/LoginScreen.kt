@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import be.he2b.g62294.util.TestTags
+import be.he2b.remise1.util.TestTags
 import be.he2b.remise1.R
 import be.he2b.remise1.ui.theme.Remise1Theme
 

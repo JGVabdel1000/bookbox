@@ -1,4 +1,4 @@
-package be.he2b.g62294.util
+package be.he2b.remise1.util
 
 object TestTags {
     const val EMAIL_FIELD = "email_field"

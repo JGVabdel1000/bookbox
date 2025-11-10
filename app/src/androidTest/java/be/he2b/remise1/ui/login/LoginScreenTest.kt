@@ -6,7 +6,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation.compose.rememberNavController
-import be.he2b.g62294.util.TestTags
+import be.he2b.remise1.util.TestTags
 import be.he2b.remise1.ui.navigation.AppNavHost
 import org.junit.Rule
 import org.junit.Test
