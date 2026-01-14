@@ -33,6 +33,12 @@ private val LightColorScheme = lightColorScheme(
     */
 )
 
+/**
+ * Material Design 3 theme composable.
+ * Supports light, dark, and dynamic color schemes.
+ * Dynamic colors available on Android 12+ (API 31+).
+ * Applies MaterialTheme with custom color and typography settings.
+ */
 @Composable
 fun LetterBoxTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

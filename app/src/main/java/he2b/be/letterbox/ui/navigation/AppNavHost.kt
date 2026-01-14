@@ -16,6 +16,19 @@ import he2b.be.letterbox.ui.results.ResultsScreen
 import he2b.be.letterbox.ui.scan.ScanScreen
 import he2b.be.letterbox.ui.settings.SettingsScreen
 
+/**
+ * Main navigation graph for the application.
+ * Manages all screen transitions and navigation routes.
+ * Uses Jetpack Navigation Compose for type-safe route handling.
+ * 
+ * Routes:
+ * - Home: Search screen
+ * - Results: Search results
+ * - Collection: User's book collection
+ * - Detail: Book details (can come from Results or Collection)
+ * - Scan: Barcode scanner
+ * - Settings: App preferences
+ */
 @Composable
 fun AppNavHost(navController: NavHostController) {
 

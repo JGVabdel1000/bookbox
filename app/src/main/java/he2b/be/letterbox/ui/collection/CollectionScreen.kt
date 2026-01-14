@@ -48,6 +48,15 @@ import androidx.compose.ui.platform.testTag
 import he2b.be.letterbox.util.TestTags
 
 @OptIn(ExperimentalMaterial3Api::class)
+/**
+ * User's book collection screen.
+ * Displays all books saved to the collection with advanced filtering capabilities.
+ * Features:
+ * - Search by title or author within collection
+ * - Filter by reading status (To Read, Reading, Completed, Abandoned)
+ * - Quick status chips for easy filtering
+ * - Click to view book details and edit metadata
+ */
 @Composable
 fun CollectionScreen(
 	navController: NavHostController,
@@ -118,7 +127,7 @@ fun CollectionScreen(
 							}
 						)
 						
-						// Filtres horizontaux scrollables
+						// Horizontal scrollable filters
 						LazyRow(
 							horizontalArrangement = Arrangement.spacedBy(8.dp),
 							modifier = Modifier.testTag(TestTags.COLLECTION_FILTER_DROPDOWN)
@@ -178,7 +187,7 @@ fun CollectionScreen(
 						}
 					)
 
-					// Filtres par statut
+					// Status filters
 					Row(
 						modifier = Modifier
 							.fillMaxWidth()

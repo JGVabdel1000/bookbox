@@ -52,7 +52,7 @@ class ResultsViewModelTest {
         api = mockk(relaxed = true)
         every { OpenLibraryService.api } returns api
         
-        // On injecte le dispatcher de test pour les deux paramètres
+        // Inject test dispatcher for both parameters
         viewModel = ResultsViewModel(mainDispatcher = dispatcher, ioDispatcher = dispatcher)
     }
 

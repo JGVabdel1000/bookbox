@@ -18,6 +18,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import he2b.be.letterbox.R
 
+/**
+ * Bottom navigation bar composable.
+ * Displays three main navigation tabs:
+ * - Home (Search)
+ * - Collection (User's books)
+ * - Scan (Barcode scanner)
+ * Automatically highlights current selected destination.
+ */
 @Composable
 fun BottomNavBar(
     navController: NavHostController

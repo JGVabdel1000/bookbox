@@ -16,9 +16,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 /**
- * Tests unitaires pour CollectionViewModel
+ * Unit tests for CollectionViewModel
  * 
- * Ces tests vérifient toutes les méthodes du ViewModel et leurs effets sur l'état réel
+ * These tests verify all ViewModel methods and their effects on the actual state
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -49,7 +49,7 @@ class CollectionViewModelTest {
         mutableState.value = state
     }
 
-    // Helper pour créer des livres de test
+    // Helper for creating test books
     private fun createTestBook(
         id: String,
         title: String,
@@ -84,14 +84,14 @@ class CollectionViewModelTest {
 
     @Test
     fun `updateSearchQuery updates search query and filters books`() = runTest {
-        // Préparation: créer une liste de livres
+        // Preparation: create list of books
         val books = listOf(
             createTestBook("1", "Harry Potter"),
             createTestBook("2", "Lord of the Rings"),
             createTestBook("3", "Harry Potter 2")
         )
         
-        // Mettre en place l'état initial avec tous les livres
+        // Set initial state with all books
         viewModel = CollectionViewModel()
         setState(viewModel.uiState.value.copy(allBooks = books, books = books))
         
@@ -99,7 +99,7 @@ class CollectionViewModelTest {
         viewModel.updateSearchQuery(query)
         
         assertEquals(query, viewModel.uiState.value.searchQuery)
-        // Les livres filtrés devraient contenir seulement ceux avec "Harry"
+        // The filtered books should contain only those with "Harry"
         val filtered = viewModel.uiState.value.books
         assertEquals(2, filtered.size)
         assertTrue(filtered.all { it.title.contains("Harry", ignoreCase = true) })
@@ -294,7 +294,7 @@ class CollectionViewModelTest {
             )
         )
         
-        // Clearer les filtres
+        // Clear filters
         viewModel.updateSearchQuery("")
         viewModel.setStatusFilter(null)
         

@@ -1,5 +1,6 @@
 package he2b.be.letterbox
 
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -14,28 +15,55 @@ import he2b.be.letterbox.data.preferences.ThemeMode
 import he2b.be.letterbox.data.preferences.ThemePreferences
 import he2b.be.letterbox.ui.navigation.AppScaffold
 import he2b.be.letterbox.ui.theme.LetterBoxTheme
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import java.util.Locale
 
+/**
+ * Main activity for the LetterBox application.
+ * Handles:
+ * - Language configuration and persistence
+ * - Theme application (light/dark/system)
+ * - Compose UI setup
+ * - Activity lifecycle with language change detection
+ */
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        // Apply saved language before rendering UI to avoid flickering
+        applyLanguageFromPreferences()
 
         setContent {
             val context = LocalContext.current
             val themePreferences = remember { ThemePreferences(context) }
             val languagePreferences = remember { LanguagePreferences(context) }
             
+            // Observe theme and language changes from DataStore
             val themeMode by themePreferences.themeModeFlow.collectAsState(initial = ThemeMode.SYSTEM)
             val languageMode by languagePreferences.languageModeFlow.collectAsState(initial = LanguageMode.ENGLISH)
             
-            // Appliquer la langue au contexte
-            val locale = languagePreferences.getLocaleForMode(languageMode)
+            // Track first composition to avoid unnecessary recreate() on initial render
+            var isFirstComposition by remember { mutableStateOf(true) }
+            
+            // Detect language changes and recreate activity to apply new locale system-wide
+            // Skip on first composition to prevent unnecessary recreate
             LaunchedEffect(languageMode) {
-                setLocale(locale)
+                if (!isFirstComposition) {
+                    val currentLocale = getCurrentLocale()
+                    val newLocale = languagePreferences.getLocaleForMode(languageMode)
+                    
+                    // If language changed, recreate activity to apply changes
+                    if (currentLocale.language != newLocale.language) {
+                        recreate()
+                    }
+                } else {
+                    isFirstComposition = false
+                }
             }
             
-            // Détermine si on doit utiliser le dark mode
+            // Determine dark mode based on user preference and system settings
             val systemInDarkTheme = isSystemInDarkTheme()
             val isDarkMode = when (themeMode) {
                 ThemeMode.SYSTEM -> systemInDarkTheme
@@ -45,24 +73,48 @@ class MainActivity : ComponentActivity() {
             
             LetterBoxTheme(darkTheme = isDarkMode) {
                 val navController = rememberNavController()
-                // Use languageMode as key to force recomposition when language changes
-                key(languageMode) {
-                    AppScaffold(navController)
-                }
+                AppScaffold(navController)
             }
         }
     }
 
-    private fun setLocale(locale: Locale) {
-        Locale.setDefault(locale)
-        val config = resources.configuration
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            config.setLocale(locale)
-        } else {
-            @Suppress("DEPRECATION")
-            config.locale = locale
+    /**
+     * Load saved language preference from DataStore and apply it.
+     * Uses runBlocking because this must complete before UI is shown.
+     */
+    private fun applyLanguageFromPreferences() {
+        val languagePreferences = LanguagePreferences(this)
+        val languageMode = runBlocking {
+            languagePreferences.languageModeFlow.first()
         }
+        val locale = languagePreferences.getLocaleForMode(languageMode)
+        updateLocale(locale)
+    }
+
+    /**
+     * Update system locale to the specified language.
+     * This affects all subsequent text resource loading in the entire app.
+     */
+    private fun updateLocale(locale: Locale) {
+        Locale.setDefault(locale)
+        val config = Configuration(resources.configuration)
+        config.setLocale(locale)
+        createConfigurationContext(config)
+        
         @Suppress("DEPRECATION")
         resources.updateConfiguration(config, resources.displayMetrics)
+    }
+
+    /**
+     * Get the current system locale.
+     * Handles API level differences for locale retrieval (API 24+).
+     */
+    private fun getCurrentLocale(): Locale {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            resources.configuration.locales[0]
+        } else {
+            @Suppress("DEPRECATION")
+            resources.configuration.locale
+        }
     }
 }

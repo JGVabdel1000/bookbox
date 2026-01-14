@@ -16,6 +16,14 @@ import he2b.be.letterbox.R
 import androidx.compose.ui.platform.testTag
 import he2b.be.letterbox.util.TestTags
 
+/**
+ * Home screen - Entry point for book search.
+ * Allows users to search for books by query using the OpenLibrary API.
+ * Features:
+ * - Search text input field
+ * - Search button and icon button
+ * - Navigation to search results
+ */
 @Composable
 fun HomeScreen(
     navController: NavHostController,

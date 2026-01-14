@@ -7,6 +7,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.util.Locale
 
+/**
+ * Manages language preference persistence using DataStore.
+ * Provides a reactive Flow to observe language changes throughout the app.
+ */
 class LanguagePreferences(context: Context) {
     
     private val dataStore = DataStoreManager.getDataStore(context)
@@ -15,7 +19,10 @@ class LanguagePreferences(context: Context) {
         private val LANGUAGE_MODE_KEY = stringPreferencesKey("language_mode")
     }
 
-    // Flow pour observer le mode de langue
+    /**
+     * Reactive stream of language preferences.
+     * Emits LanguageMode.ENGLISH if preference not found or invalid.
+     */
     val languageModeFlow: Flow<LanguageMode> = dataStore.data
         .map { preferences ->
             val modeString = preferences[LANGUAGE_MODE_KEY] ?: LanguageMode.ENGLISH.name
@@ -26,14 +33,20 @@ class LanguagePreferences(context: Context) {
             }
         }
 
-    // Fonction pour sauvegarder le mode de langue
+    /**
+     * Save language preference to DataStore.
+     * Changes are emitted through languageModeFlow.
+     */
     suspend fun setLanguageMode(languageMode: LanguageMode) {
         dataStore.edit { preferences ->
             preferences[LANGUAGE_MODE_KEY] = languageMode.name
         }
     }
 
-    // Fonction pour obtenir la locale à utiliser
+    /**
+     * Convert LanguageMode to Locale for system configuration.
+     * Returns proper Locale object for language switching.
+     */
     fun getLocaleForMode(languageMode: LanguageMode): Locale {
         return when (languageMode) {
             LanguageMode.ENGLISH -> Locale.Builder().setLanguage("en").build()

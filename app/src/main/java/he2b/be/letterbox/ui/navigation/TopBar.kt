@@ -13,6 +13,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import he2b.be.letterbox.R
 
+/**
+ * Top app bar composable.
+ * Shows:
+ * - App name/title
+ * - Back navigation button (when not on tab screens)
+ * - Settings icon for navigation to preferences
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBar(

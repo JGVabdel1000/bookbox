@@ -5,6 +5,11 @@ import he2b.be.letterbox.model.ReadingStatus
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
 
+/**
+ * Type converters for Room database.
+ * Converts complex types (List<String>, Enum) to database-compatible formats.
+ * Uses Moshi library for JSON serialization/deserialization.
+ */
 class Converters {
     private val moshi = Moshi.Builder().build()
     private val listAdapter = moshi.adapter<List<String>>(Types.newParameterizedType(List::class.java, String::class.java))

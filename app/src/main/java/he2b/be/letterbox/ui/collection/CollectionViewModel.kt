@@ -11,15 +11,27 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/**
+ * UI state for the collection screen.
+ * Holds both filtered and unfiltered book lists to maintain original data during search/filter operations.
+ */
 data class CollectionUiState(
     val books: List<Book> = emptyList(),
-    val allBooks: List<Book> = emptyList(), // Liste complète sans filtres
+    val allBooks: List<Book> = emptyList(), // Complete list without filters
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
     val searchQuery: String = "",
-    val selectedStatusFilter: ReadingStatus? = null // null = tous les statuts
+    val selectedStatusFilter: ReadingStatus? = null // null = all statuses
 )
 
+/**
+ * ViewModel for the book collection screen.
+ * Manages:
+ * - Collection data loading and caching
+ * - Search query filtering
+ * - Status filtering (To Read, Reading, Finished)
+ * - Book deletion operations
+ */
 class CollectionViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(CollectionUiState())
     val uiState: StateFlow<CollectionUiState> = _uiState.asStateFlow()
@@ -48,12 +60,12 @@ class CollectionViewModel : ViewModel() {
         val currentState = _uiState.value
         var filteredBooks = allBooks
 
-        // Filtrer par statut
+        // Filter by reading status
         currentState.selectedStatusFilter?.let { status ->
             filteredBooks = filteredBooks.filter { it.status == status }
         }
 
-        // Filtrer par recherche
+        // Filter by search query
         if (currentState.searchQuery.isNotBlank()) {
             val query = currentState.searchQuery.lowercase().trim()
             filteredBooks = filteredBooks.filter { book ->

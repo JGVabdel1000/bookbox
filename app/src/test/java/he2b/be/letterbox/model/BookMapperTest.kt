@@ -15,7 +15,7 @@ class BookMapperTest {
 
     @Before
     fun setup() {
-        // Pas d'initialisation nécessaire pour les tests de mapper
+        // No initialization needed for mapper tests
     }
 
     @Test

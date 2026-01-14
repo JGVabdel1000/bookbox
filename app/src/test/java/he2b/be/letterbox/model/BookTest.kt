@@ -14,7 +14,7 @@ class BookTest {
 
     @Before
     fun setup() {
-        // Pas d'initialisation nécessaire
+        // No initialization needed
     }
 
     private fun createTestBook(

@@ -1,5 +1,10 @@
 package he2b.be.letterbox.util
 
+/**
+ * String constants for UI testing.
+ * Provides unique test identifiers for Compose UI components.
+ * Used with testTag() modifier for automated testing.
+ */
 object TestTags {
     // HomeScreen
     const val HOME_SEARCH_FIELD = "home_search_field"

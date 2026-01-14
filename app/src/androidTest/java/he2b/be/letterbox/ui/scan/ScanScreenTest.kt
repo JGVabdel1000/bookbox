@@ -22,8 +22,8 @@ class ScanScreenTest {
             )
         }
 
-        // L'écran de scan devrait s'afficher sans erreur
-        // Il affiche la permission request par défaut
+        // The scan screen should display without error
+        // By default, it shows the permission request
     }
 
     @Test
@@ -38,10 +38,10 @@ class ScanScreenTest {
             )
         }
 
-        // Simuler un scan - le ViewModel change son état
+        // Simulate a scan - the ViewModel changes its state
         viewModel.onBarcodeScanned("9780545010221")
 
-        // Après un scan, l'écran devrait naviguer (comportement testé via navigation)
+        // After a scan, the screen should navigate (behavior tested via navigation)
     }
 
     @Test
@@ -49,10 +49,10 @@ class ScanScreenTest {
         val viewModel = ScanViewModel()
         val errorMessage = "Test error"
         
-        // Tester le ViewModel directement
+        // Test the ViewModel directly
         viewModel.onError(errorMessage)
 
-        // Vérifier que l'état est mis à jour
+        // Verify that state is updated
         val state = viewModel.uiState.value
         assert(state.errorMessage == errorMessage)
         assert(!state.isScanning)

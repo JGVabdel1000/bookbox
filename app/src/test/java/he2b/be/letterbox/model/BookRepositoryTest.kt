@@ -30,7 +30,7 @@ class BookRepositoryTest {
 
     @After
     fun tearDown() = runTest {
-        // Nettoyer la base de données - supprimer tous les passages d'abord
+        // Clean database - delete all passages first
         val allBooks = BookRepository.getAllBooks().first()
         allBooks.forEach { book ->
             val passages = BookRepository.getPassagesForBook(book.id).first()

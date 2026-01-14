@@ -13,9 +13,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
 /**
- * Tests unitaires pour SettingsViewModel
+ * Unit tests for SettingsViewModel
  * 
- * Note: Ces tests vérifient la structure et l'initialisation du ViewModel.
+ * Note: These tests verify the structure and initialization of the ViewModel.
  * Les tests d'intégration complets avec DataStore sont dans androidTest.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -37,7 +37,7 @@ class SettingsViewModelTest {
 
     @Test
     fun themeModeFlowExists() = runTest {
-        // Vérifier que le Flow existe et peut être collecté
+        // Verify that the Flow exists and can be collected
         assertNotNull(viewModel.themeMode)
         val themeMode = viewModel.themeMode.first()
         assertNotNull(themeMode)
@@ -45,7 +45,7 @@ class SettingsViewModelTest {
 
     @Test
     fun languageModeFlowExists() = runTest {
-        // Vérifier que le Flow existe et peut être collecté
+        // Verify that the Flow exists and can be collected
         assertNotNull(viewModel.languageMode)
         val languageMode = viewModel.languageMode.first()
         assertNotNull(languageMode)
@@ -53,7 +53,7 @@ class SettingsViewModelTest {
 
     @Test
     fun setThemeModeMethodExists() {
-        // Vérifier que la méthode existe et peut être appelée sans erreur
+        // Verify that the method exists and can be called without error
         viewModel.setThemeMode(ThemeMode.DARK)
         viewModel.setThemeMode(ThemeMode.LIGHT)
         viewModel.setThemeMode(ThemeMode.SYSTEM)
@@ -61,7 +61,7 @@ class SettingsViewModelTest {
 
     @Test
     fun setLanguageModeMethodExists() {
-        // Vérifier que la méthode existe et peut être appelée sans erreur
+        // Verify that the method exists and can be called without error
         viewModel.setLanguageMode(LanguageMode.FRENCH)
         viewModel.setLanguageMode(LanguageMode.ENGLISH)
     }

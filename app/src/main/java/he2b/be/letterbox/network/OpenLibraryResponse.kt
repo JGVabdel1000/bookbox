@@ -2,10 +2,19 @@ package he2b.be.letterbox.network
 
 import com.squareup.moshi.Json
 
+/**
+ * DTO (Data Transfer Object) for OpenLibrary search response.
+ * Represents paginated search results with book documents.
+ */
 data class OpenLibraryResponse(
     val docs: List<OpenLibraryBook>?
 )
 
+/**
+ * DTO representing a book in OpenLibrary search results.
+ * Maps OpenLibrary API JSON fields to Kotlin properties.
+ * Includes cover image ID, ISBN variants, and metadata.
+ */
 data class OpenLibraryBook(
     @Json(name = "key") val key: String?,
     @Json(name = "title") val title: String?,
@@ -22,7 +31,7 @@ data class OpenLibraryBook(
     @Json(name = "publish_year") val publish_year: List<Int>?
 )
 
-// Modifié : Ajout de 'authors' et 'excerpts'
+// Modified: Added 'authors' and 'excerpts'
 data class OpenLibraryWorkResponse(
     @Json(name = "description") val description: Any?,
     @Json(name = "title") val title: String?,
@@ -31,8 +40,8 @@ data class OpenLibraryWorkResponse(
     @Json(name = "subject_people") val subject_people: List<String>?,
     @Json(name = "subject_places") val subject_places: List<String>?,
     @Json(name = "first_publish_date") val first_publish_date: String?,
-    @Json(name = "authors") val authors: List<WorkAuthor>?, // Pour obtenir la clé de l'auteur
-    @Json(name = "excerpts") val excerpts: List<ExcerptInfo>? // Pour la première phrase
+    @Json(name = "authors") val authors: List<WorkAuthor>?, // To get the author key
+    @Json(name = "excerpts") val excerpts: List<ExcerptInfo>? // For the first sentence
 )
 
 data class OpenLibraryEditionResponse(
@@ -54,9 +63,9 @@ data class WorkAuthor(@Json(name = "author") val author: AuthorRef)
 data class ExcerptInfo(@Json(name = "excerpt") val excerpt: String?, @Json(name = "comment") val comment: String?)
 
 
-// --- NOUVELLES CLASSES DE DONNÉES AJOUTÉES ---
+// --- NEW DATA CLASSES ADDED ---
 
-// Pour l'API Ratings
+// For Ratings API
 data class OpenLibraryRatingsResponse(
     @Json(name = "summary") val summary: RatingSummary?
 )
@@ -65,14 +74,14 @@ data class RatingSummary(
     @Json(name = "count") val count: Int?
 )
 
-// Pour l'API Author
+// For Author API
 data class OpenLibraryAuthorResponse(
     @Json(name = "name") val name: String?,
-    @Json(name = "bio") val bio: Any?, // Peut être une String ou une Map
+    @Json(name = "bio") val bio: Any?, // Can be a String or a Map
     @Json(name = "photos") val photos: List<Int>?
 )
 
-// Pour l'API Excerpts (alternative)
+// For Excerpts API (alternative)
 data class OpenLibraryExcerptsResponse(
     @Json(name = "excerpts") val excerpts: List<ExcerptInfo>?
 )

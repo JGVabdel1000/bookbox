@@ -8,6 +8,14 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 
+/**
+ * Root scaffold for the application.
+ * Provides:
+ * - Top app bar with back navigation (except on tab screens)
+ * - Bottom navigation bar (only on tab screens: Home, Collection, Scan)
+ * - Dynamic visibility based on current route
+ * - Padding applied to main content
+ */
 @Composable
 fun AppScaffold(navController: NavHostController) {
 
@@ -21,7 +29,7 @@ fun AppScaffold(navController: NavHostController) {
         Screen.Scan.route
     )
 
-    // On n'affiche la flèche retour que si on n'est pas sur un onglet racine
+    // Show back arrow only if not on a root tab
     val canNavigateBack = currentRoute !in bottomBarRoutes && navController.previousBackStackEntry != null
 
     Scaffold(

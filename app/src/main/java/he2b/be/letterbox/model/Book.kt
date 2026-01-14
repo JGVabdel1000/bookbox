@@ -2,6 +2,16 @@ package he2b.be.letterbox.model
 
 import java.text.DecimalFormat
 
+/**
+ * Domain model representing a book.
+ * Combines metadata from OpenLibrary API with user collection data.
+ * 
+ * Fields:
+ * - API fields: id, title, authors, isbn, coverUrl, description, publishedDate
+ * - Collection fields: isFavorite (bookmarked), status (reading progress), rating
+ * - Progress tracking: currentPage, totalPages, readingDate, finishedDate
+ * - Cover optimization: coverEditionKey for direct cover image lookup
+ */
 data class Book(
     val id: String,val title: String,
     val authors: List<String>?,
@@ -11,13 +21,13 @@ data class Book(
     val publishedDate: String?,
     var isFavorite: Boolean = false,
     var status: ReadingStatus = ReadingStatus.TO_READ,
-    val coverEditionKey: String? = null, // Ajouter ce champ
+    val coverEditionKey: String? = null, // Add this field
     
-    // Progrès de lecture
+    // Reading progress
     var currentPage: Int? = null,
     var totalPages: Int? = null,
 
-    // Champs existants conservés
+    // Existing fields preserved
     val editionCount: Int? = null,
     val languages: List<String>? = null,
     val numberOfPages: Int? = null,
@@ -34,7 +44,7 @@ data class Book(
     val authorBio: String? = null,
     val authorPhotoUrl: String? = null,
     val firstSentence: String? = null,
-    var personalRating: Int? = null // Note personnelle de 0 à 5 étoiles
+    var personalRating: Int? = null // Personal rating from 0 to 5 stars
 ) {
     /**
      * Surcharge de toString() pour un affichage détaillé dans les logs.

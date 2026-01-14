@@ -1,6 +1,6 @@
 package he2b.be.letterbox.ui.detail
 
-import android.util.Log
+import he2b.be.letterbox.util.AppLogger
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import he2b.be.letterbox.model.Book
@@ -23,6 +23,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
+/**
+ * ViewModel for the book detail screen.
+ * Responsibilities:
+ * - Load complete book information from OpenLibrary API
+ * - Fetch ratings, author details, and edition information
+ * - Manage book collection operations (add/remove)
+ * - Track reading progress and personal ratings
+ * 
+ * Uses parallel coroutine execution (async) for efficient API calls.
+ */
 class DetailViewModel(
     private val mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -75,7 +85,7 @@ class DetailViewModel(
                             author = authorDetails
                         )
 
-                        // Vérifier si le livre est dans la collection
+                        // Check if book is in user's collection
                         val bookFromDb = BookRepository.getBookById(enrichedBook.id)
                         if (bookFromDb != null) {
                             enrichedBook.copy(
@@ -96,7 +106,7 @@ class DetailViewModel(
                     isLoading = false
                 )
             } catch (e: Exception) {
-                Log.e("DetailViewModel", "Erreur chargement", e)
+                AppLogger.e("DetailViewModel", "Erreur chargement", e)
                 _uiState.value = _uiState.value.copy(
                     book = basicBook,
                     isLoading = false,

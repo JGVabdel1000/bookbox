@@ -33,13 +33,13 @@ class DetailViewModelInstrumentedTest {
     fun setup() = runBlocking {
         context = ApplicationProvider.getApplicationContext()
         
-        // Initialiser le Repository avec le contexte de test
+        // Initialize Repository with test context
         BookRepository.initDatabase(context)
         
-        // Obtenir la référence à la base de données pour le nettoyage
+        // Get reference to database for cleanup
         database = BookDatabase.getInstance(context)
         
-        // Nettoyer la base de données avant chaque test
+        // Clean database before each test
         clearDatabase()
         
         viewModel = DetailViewModel()

@@ -4,9 +4,9 @@ import org.junit.Test
 import org.junit.Assert.*
 
 /**
- * Tests unitaires pour la navigation
+ * Unit tests for navigation
  * 
- * Ces tests vérifient la structure de navigation et les routes
+ * These tests verify the navigation structure and routes
  */
 class NavigationTest {
 
@@ -51,7 +51,7 @@ class NavigationTest {
             Screen.Scan.route
         )
         
-        // Vérifier qu'il n'y a pas de doublons
+        // Verify there are no duplicates
         val uniqueRoutes = routes.toSet()
         assertEquals(routes.size, uniqueRoutes.size)
     }
@@ -149,7 +149,7 @@ class NavigationTest {
             Screen.Scan
         )
         
-        // 6 écrans différents
+        // 6 different screens
         assertEquals(6, screens.size)
     }
 
@@ -157,7 +157,7 @@ class NavigationTest {
     fun `test Screen sealed class hierarchy`() {
         val screen: Screen = Screen.Home
         
-        // Vérifier qu'on peut utiliser Screen comme type de base
+        // Verify that Screen can be used as a base type
         assertTrue(screen is Screen)
         assertTrue(screen is Screen.Home)
     }
@@ -187,7 +187,7 @@ class NavigationTest {
         assertTrue(homeRoute == "home")
         assertTrue(detailRoute == "detail")
         
-        // Vérifier qu'on peut utiliser ces routes pour la navigation
+        // Verify that these routes can be used for navigation
         val navPath = "/$homeRoute"
         assertEquals("/home", navPath)
     }

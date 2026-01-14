@@ -21,7 +21,7 @@ class SettingsScreenTest {
             SettingsScreen(viewModel = SettingsViewModel(application))
         }
 
-        // Vérifier que le titre "Settings" est affiché
+        // Verify that the "Settings" title is displayed
         composeTestRule.onNodeWithText("Settings", substring = true)
             .assertExists()
     }
@@ -34,7 +34,7 @@ class SettingsScreenTest {
             SettingsScreen(viewModel = SettingsViewModel(application))
         }
 
-        // Vérifier que les options de thème sont affichées
+        // Verify that theme options are displayed
         composeTestRule.onNodeWithText("Theme", substring = true)
             .assertExists()
     }
@@ -47,7 +47,7 @@ class SettingsScreenTest {
             SettingsScreen(viewModel = SettingsViewModel(application))
         }
 
-        // Vérifier que les options de langue sont affichées
+        // Verify that language options are displayed
         composeTestRule.onNodeWithText("Language", substring = true)
             .assertExists()
     }
@@ -60,11 +60,11 @@ class SettingsScreenTest {
             SettingsScreen(viewModel = SettingsViewModel(application))
         }
 
-        // Cliquer sur l'option de thème
+        // Click on theme option
         composeTestRule.onNodeWithText("Theme", substring = true)
             .performClick()
 
-        // Les options de thème devraient s'afficher
+        // Theme options should be displayed
     }
 
     @Test

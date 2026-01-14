@@ -7,6 +7,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/**
+ * ViewModel for barcode scanner screen.
+ * Manages:
+ * - Scan state (scanning, scanned ISBN, error messages)
+ * - Barcode result from ML Kit scanning
+ */
 class ScanViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(ScanUiState())
     val uiState: StateFlow<ScanUiState> = _uiState.asStateFlow()

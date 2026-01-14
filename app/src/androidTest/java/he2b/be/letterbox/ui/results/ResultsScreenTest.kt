@@ -29,8 +29,8 @@ class ResultsScreenTest {
             )
         }
 
-        // Vérifier que la requête de recherche apparaît dans le titre
-        // Le titre sera "Results for: 'Harry Potter'" ou "Résultats pour: 'Harry Potter'"
+        // Verify that the search query appears in the title
+        // The title will be "Results for: 'Harry Potter'" or "Results for: 'Harry Potter'"
         composeTestRule.onNodeWithText(testQuery, substring = true)
             .assertExists()
     }
@@ -48,8 +48,8 @@ class ResultsScreenTest {
             )
         }
 
-        // L'écran devrait s'afficher sans erreur
-        // Le contenu exact dépend du ViewModel et des données en cache
+        // The screen should display without error
+        // The exact content depends on the ViewModel and cached data
         composeTestRule.onNodeWithText("Test", substring = true)
             .assertExists()
     }
@@ -69,7 +69,7 @@ class ResultsScreenTest {
             )
         }
 
-        // Vérifier que la requête ISBN est affichée
+        // Verify that the ISBN query is displayed
         composeTestRule.onNodeWithText(isbnQuery, substring = true)
             .assertExists()
     }

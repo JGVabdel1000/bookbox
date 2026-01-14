@@ -1,7 +1,7 @@
 package he2b.be.letterbox.ui.scan
 
 import android.Manifest
-import android.util.Log
+import he2b.be.letterbox.util.AppLogger
 import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
@@ -28,6 +28,16 @@ import com.google.mlkit.vision.common.InputImage
 import he2b.be.letterbox.R
 import java.util.concurrent.Executors
 
+/**
+ * Barcode scanner screen.
+ * Uses ML Kit for real-time barcode detection via device camera.
+ * Features:
+ * - Live camera preview with CameraX integration
+ * - Real-time ISBN barcode recognition (linear barcodes)
+ * - Automatic book search by ISBN
+ * - Requires camera permission (requested via Accompanist)
+ * - Navigates to search results upon successful scan
+ */
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun ScanScreen(
@@ -37,7 +47,7 @@ fun ScanScreen(
     val uiState by viewModel.uiState.collectAsState()
     val cameraPermissionState = rememberPermissionState(Manifest.permission.CAMERA)
 
-    // Rediriger vers ResultsScreen quand un ISBN est scanné
+    // Redirect to ResultsScreen when ISBN is scanned
     LaunchedEffect(uiState.scannedIsbn) {
         uiState.scannedIsbn?.let { isbn ->
             navController.navigate("results/$isbn") {
@@ -60,13 +70,14 @@ fun ScanScreen(
             }
             uiState.errorMessage != null -> {
                 // Afficher l'erreur
+                val errorMsg = uiState.errorMessage
                 ErrorScreen(
-                    message = uiState.errorMessage!!,
+                    message = errorMsg ?: "Unknown error",
                     onRetry = { viewModel.resetScan() }
                 )
             }
             uiState.isScanning -> {
-                // Afficher la caméra et scanner
+                // Show camera and scanner
                 CameraPreviewScreen(
                     onBarcodeScanned = { barcode ->
                         viewModel.onBarcodeScanned(barcode)
@@ -180,7 +191,7 @@ fun CameraPreviewScreen(
                             }
                         }
 
-                    // Sélectionner la caméra arrière
+                    // Select back camera
                     val cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
 
                     try {
@@ -192,7 +203,7 @@ fun CameraPreviewScreen(
                             imageAnalysis
                         )
                     } catch (e: Exception) {
-                        Log.e("CameraPreview", "Erreur de liaison caméra", e)
+                        AppLogger.e("CameraPreview", "Erreur de liaison caméra", e)
                         onError("Erreur d'initialisation de la caméra: ${e.message}")
                     }
                 }, ContextCompat.getMainExecutor(ctx))
@@ -218,7 +229,7 @@ fun CameraPreviewScreen(
             )
         }
 
-        // Cadre de visée
+        // Viewfinder frame
         Box(
             modifier = Modifier
                 .align(Alignment.Center)
@@ -257,17 +268,17 @@ private fun processImageProxy(
                     when (barcode.valueType) {
                         Barcode.TYPE_ISBN -> {
                             barcode.rawValue?.let { isbn ->
-                                Log.d("BarcodeScanner", "ISBN trouvé: $isbn")
+                                AppLogger.d("BarcodeScanner", "ISBN trouvé: $isbn")
                                 onBarcodeScanned(isbn)
                             }
                         }
                         Barcode.TYPE_TEXT,
                         Barcode.TYPE_PRODUCT -> {
-                            // Certains ISBN sont détectés comme TEXT ou PRODUCT
+                            // Some ISBN codes are detected as TEXT or PRODUCT
                             barcode.rawValue?.let { value ->
-                                // Vérifier si c'est un ISBN (10 ou 13 chiffres)
+                                // Check if it is an ISBN (10 or 13 digits)
                                 if (value.matches(Regex("^\\d{10}(\\d{3})?$"))) {
-                                    Log.d("BarcodeScanner", "ISBN trouvé (comme texte): $value")
+                                    AppLogger.d("BarcodeScanner", "ISBN trouvé (comme texte): $value")
                                     onBarcodeScanned(value)
                                 }
                             }
@@ -276,7 +287,7 @@ private fun processImageProxy(
                 }
             }
             .addOnFailureListener { e ->
-                Log.e("BarcodeScanner", "Erreur de scan", e)
+                AppLogger.e("BarcodeScanner", "Erreur de scan", e)
                 onError("Erreur de scan: ${e.message}")
             }
             .addOnCompleteListener {

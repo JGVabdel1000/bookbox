@@ -13,6 +13,14 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
+/**
+ * ViewModel for search results screen.
+ * Handles:
+ * - OpenLibrary API calls for book search and pagination
+ * - Automatic ISBN detection for direct ISBN lookup
+ * - Result state management (loading, error, success)
+ * - Page navigation through paginated results
+ */
 class ResultsViewModel(
     private val mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO

@@ -23,6 +23,15 @@ import he2b.be.letterbox.R
 import he2b.be.letterbox.data.preferences.LanguageMode
 import he2b.be.letterbox.data.preferences.ThemeMode
 
+/**
+ * Settings/preferences screen.
+ * Allows users to customize app appearance and language.
+ * Features:
+ * - Theme selection: Light, Dark, or System (Auto)
+ * - Language selection: English or Français
+ * - Instant UI updates on preference changes
+ * - Preferences persisted to DataStore
+ */
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel = viewModel()
@@ -42,7 +51,7 @@ fun SettingsScreen(
             modifier = Modifier.padding(bottom = 24.dp)
         )
 
-        // Card pour le thème
+        // Theme settings card
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -75,7 +84,7 @@ fun SettingsScreen(
                         .fillMaxWidth()
                         .selectableGroup()
                 ) {
-                    // Option 1 : Suivre le système
+                    // Option 1: Follow system
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -237,7 +246,7 @@ fun SettingsScreen(
                         )
                     }
 
-                    // Option 2 : Français
+                    // Option 2: French
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()

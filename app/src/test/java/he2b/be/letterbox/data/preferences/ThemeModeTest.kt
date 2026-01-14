@@ -14,7 +14,7 @@ class ThemeModeTest {
 
     @Before
     fun setup() {
-        // Pas d'initialisation nécessaire
+        // No initialization needed
     }
 
     @Test

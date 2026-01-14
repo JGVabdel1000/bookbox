@@ -12,12 +12,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+/**
+ * ViewModel for settings/preferences screen.
+ * Manages user preferences through DataStore:
+ * - Theme mode changes (Light, Dark, System)
+ * - Language mode changes (English, Français)
+ * - Reactive preference updates with StateFlow
+ */
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
     
     private val themePreferences = ThemePreferences(application)
     private val languagePreferences = LanguagePreferences(application)
 
-    // State pour observer le mode de thème
+    // State to observe theme mode
     val themeMode: StateFlow<ThemeMode> = themePreferences.themeModeFlow
         .stateIn(
             scope = viewModelScope,
@@ -25,7 +32,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             initialValue = ThemeMode.SYSTEM
         )
 
-    // State pour observer le mode de langue
+    // State to observe language mode
     val languageMode: StateFlow<LanguageMode> = languagePreferences.languageModeFlow
         .stateIn(
             scope = viewModelScope,
@@ -33,14 +40,14 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             initialValue = LanguageMode.ENGLISH
         )
 
-    // Fonction pour changer le mode de thème
+    // Function to change theme mode
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch {
             themePreferences.setThemeMode(mode)
         }
     }
 
-    // Fonction pour changer le mode de langue
+    // Function to change language mode
     fun setLanguageMode(mode: LanguageMode) {
         viewModelScope.launch {
             languagePreferences.setLanguageMode(mode)

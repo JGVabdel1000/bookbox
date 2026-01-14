@@ -16,10 +16,10 @@ import org.junit.runner.RunWith
 import org.junit.Assert.*
 
 /**
- * Tests instrumentés pour SettingsViewModel
+ * Instrumented tests for SettingsViewModel
  * 
- * Ces tests utilisent DataStore pour tester les interactions
- * entre le ViewModel et les préférences de thème et langue
+ * These tests use DataStore to test interactions
+ * between the ViewModel and theme and language preferences
  */
 @RunWith(AndroidJUnit4::class)
 class SettingsViewModelTest {
@@ -35,7 +35,7 @@ class SettingsViewModelTest {
         themePreferences = ThemePreferences(application)
         languagePreferences = LanguagePreferences(application)
         
-        // Réinitialiser les préférences avant chaque test
+        // Reset preferences before each test
         clearPreferences()
         
         viewModel = SettingsViewModel(application)
@@ -43,14 +43,14 @@ class SettingsViewModelTest {
 
     @After
     fun tearDown() = runBlocking {
-        // Nettoyer les préférences après chaque test
+        // Clean preferences after each test
         clearPreferences()
     }
     
     private suspend fun clearPreferences() {
-        // Réinitialiser le thème à SYSTEM
+        // Reset theme to SYSTEM
         themePreferences.setThemeMode(ThemeMode.SYSTEM)
-        // Réinitialiser la langue à ENGLISH
+        // Reset language to ENGLISH
         languagePreferences.setLanguageMode(LanguageMode.ENGLISH)
     }
 
@@ -70,11 +70,11 @@ class SettingsViewModelTest {
     fun testSetThemeModeUpdatesThemeToLight() = runBlocking {
         viewModel.setThemeMode(ThemeMode.LIGHT)
         
-        // Attendre que le changement soit propagé
+        // Wait for the change to propagate
         val themeMode = viewModel.themeMode.first { it == ThemeMode.LIGHT }
         assertEquals(ThemeMode.LIGHT, themeMode)
         
-        // Vérifier dans les préférences
+        // Verify in preferences
         val themeFromPreferences = themePreferences.themeModeFlow.first()
         assertEquals(ThemeMode.LIGHT, themeFromPreferences)
     }
@@ -86,23 +86,23 @@ class SettingsViewModelTest {
         val themeMode = viewModel.themeMode.first { it == ThemeMode.DARK }
         assertEquals(ThemeMode.DARK, themeMode)
         
-        // Vérifier dans les préférences
+        // Verify in preferences
         val themeFromPreferences = themePreferences.themeModeFlow.first()
         assertEquals(ThemeMode.DARK, themeFromPreferences)
     }
 
     @Test
     fun testSetThemeModeUpdatesThemeToSystem() = runBlocking {
-        // D'abord changer à LIGHT
+        // First change to LIGHT
         viewModel.setThemeMode(ThemeMode.LIGHT)
         viewModel.themeMode.first { it == ThemeMode.LIGHT }
         
-        // Puis revenir à SYSTEM
+        // Then return to SYSTEM
         viewModel.setThemeMode(ThemeMode.SYSTEM)
         val themeMode = viewModel.themeMode.first { it == ThemeMode.SYSTEM }
         assertEquals(ThemeMode.SYSTEM, themeMode)
         
-        // Vérifier dans les préférences
+        // Verify in preferences
         val themeFromPreferences = themePreferences.themeModeFlow.first()
         assertEquals(ThemeMode.SYSTEM, themeFromPreferences)
     }
@@ -111,27 +111,27 @@ class SettingsViewModelTest {
     fun testSetLanguageModeUpdatesLanguageToFrench() = runBlocking {
         viewModel.setLanguageMode(LanguageMode.FRENCH)
         
-        // Attendre que le changement soit propagé
+        // Wait for the change to propagate
         val languageMode = viewModel.languageMode.first { it == LanguageMode.FRENCH }
         assertEquals(LanguageMode.FRENCH, languageMode)
         
-        // Vérifier dans les préférences
+        // Verify in preferences
         val languageFromPreferences = languagePreferences.languageModeFlow.first()
         assertEquals(LanguageMode.FRENCH, languageFromPreferences)
     }
 
     @Test
     fun testSetLanguageModeUpdatesLanguageToEnglish() = runBlocking {
-        // D'abord changer à FRENCH
+        // First change to FRENCH
         viewModel.setLanguageMode(LanguageMode.FRENCH)
         viewModel.languageMode.first { it == LanguageMode.FRENCH }
         
-        // Puis revenir à ENGLISH
+        // Then return to ENGLISH
         viewModel.setLanguageMode(LanguageMode.ENGLISH)
         val languageMode = viewModel.languageMode.first { it == LanguageMode.ENGLISH }
         assertEquals(LanguageMode.ENGLISH, languageMode)
         
-        // Vérifier dans les préférences
+        // Verify in preferences
         val languageFromPreferences = languagePreferences.languageModeFlow.first()
         assertEquals(LanguageMode.ENGLISH, languageFromPreferences)
     }
@@ -141,7 +141,7 @@ class SettingsViewModelTest {
         val initialTheme = viewModel.themeMode.first()
         assertEquals(ThemeMode.SYSTEM, initialTheme)
         
-        // Changer le thème
+        // Change theme
         viewModel.setThemeMode(ThemeMode.DARK)
         val updatedTheme = viewModel.themeMode.first { it == ThemeMode.DARK }
         assertEquals(ThemeMode.DARK, updatedTheme)
@@ -170,17 +170,17 @@ class SettingsViewModelTest {
 
     @Test
     fun testThemeAndLanguageCanBeChangedIndependently() = runBlocking {
-        // Changer le thème
+        // Change theme
         viewModel.setThemeMode(ThemeMode.DARK)
         val theme = viewModel.themeMode.first { it == ThemeMode.DARK }
         assertEquals(ThemeMode.DARK, theme)
         
-        // Changer la langue (le thème devrait rester DARK)
+        // Change language (theme should remain DARK)
         viewModel.setLanguageMode(LanguageMode.FRENCH)
         val language = viewModel.languageMode.first { it == LanguageMode.FRENCH }
         assertEquals(LanguageMode.FRENCH, language)
         
-        // Vérifier que le thème est toujours DARK
+        // Verify that theme is still DARK
         val themeAfter = viewModel.themeMode.first()
         assertEquals(ThemeMode.DARK, themeAfter)
     }

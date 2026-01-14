@@ -4,6 +4,12 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import he2b.be.letterbox.model.ReadingStatus
 
+/**
+ * Room entity representing a book in the local database.
+ * Mirrors the Book domain model but as a database table entity.
+ * Primary key: book ID (from OpenLibrary API)
+ * Table name: books
+ */
 @Entity(tableName = "books")
 data class BookEntity(
     @PrimaryKey
@@ -33,5 +39,5 @@ data class BookEntity(
     val authorBio: String? = null,
     val authorPhotoUrl: String? = null,
     val firstSentence: String? = null,
-    var personalRating: Int? = null // Note personnelle de 0 à 5 étoiles
+    var personalRating: Int? = null // Personal rating from 0 to 5 stars
 )

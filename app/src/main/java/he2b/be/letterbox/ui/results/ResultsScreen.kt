@@ -19,6 +19,14 @@ import he2b.be.letterbox.R
 import he2b.be.letterbox.model.Book
 import he2b.be.letterbox.ui.SharedViewModel
 
+/**
+ * Search results screen.
+ * Displays paginated list of books from OpenLibrary API search.
+ * Users can:
+ * - See book covers, titles, and authors
+ * - Select a book to view details
+ * - See pagination controls for additional results
+ */
 @Composable
 fun ResultsScreen(
     searchQuery: String,

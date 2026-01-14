@@ -10,12 +10,29 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
+/**
+ * Repository pattern implementation for local database access.
+ * Handles all database operations with proper thread-safety and coroutine support.
+ * Uses Room ORM for book and passage management.
+ * 
+ * Thread-safe initialization using double-checked locking pattern.
+ */
 object BookRepository {
     private lateinit var database: BookDatabase
+    private val initLock = Any()
 
+    /**
+     * Initialize the database connection.
+     * Must be called before any database operations.
+     * Uses synchronized block to ensure thread-safe initialization.
+     */
     fun initDatabase(context: Context) {
         if (!::database.isInitialized) {
-            database = BookDatabase.getInstance(context.applicationContext)
+            synchronized(initLock) {
+                if (!::database.isInitialized) {
+                    database = BookDatabase.getInstance(context.applicationContext)
+                }
+            }
         }
     }
 
@@ -65,7 +82,7 @@ object BookRepository {
     fun getPassagesForBook(bookId: String): Flow<List<Passage>> =
         db().passageDao().getPassagesForBook(bookId).map { list -> list.map { it.toPassage() } }
 
-    // Fonctions de mapping
+    // Mapping extension functions
     private fun BookEntity.toBook(): Book {
         return Book(
             id = this.id,

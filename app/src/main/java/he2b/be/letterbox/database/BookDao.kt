@@ -8,6 +8,14 @@ import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 import he2b.be.letterbox.model.ReadingStatus
 
+/**
+ * Data Access Object (DAO) for Book entity.
+ * Provides database operations for books:
+ * - Insert/Update/Delete books
+ * - Query all books or specific books
+ * - Subscribe to changes via Flow
+ * Uses suspend functions for coroutine support.
+ */
 @Dao
 interface BookDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)

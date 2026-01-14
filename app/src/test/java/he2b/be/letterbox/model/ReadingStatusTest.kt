@@ -15,7 +15,7 @@ class ReadingStatusTest {
 
     @Before
     fun setup() {
-        // Pas d'initialisation nécessaire
+        // No initialization needed
     }
     fun `test ReadingStatus enum values`() {
         assertEquals(3, ReadingStatus.values().size)

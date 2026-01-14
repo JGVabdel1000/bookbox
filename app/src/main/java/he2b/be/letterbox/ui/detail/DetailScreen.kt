@@ -32,6 +32,18 @@ import java.text.DecimalFormat
 
 enum class DetailMode { Results, Collection }
 
+/**
+ * Book detail screen.
+ * Displays comprehensive book information from both OpenLibrary API and local database.
+ * Allows users to:
+ * - View full book details (cover, description, ratings, publisher)
+ * - Add/remove book from collection (favorite)
+ * - Set reading status (To Read, Reading, Completed, Abandoned)
+ * - Rate the book (1-5 stars)
+ * - Track reading progress (current page)
+ * - Delete book from collection
+ * - Share book information
+ */
 @Composable
 fun DetailScreen(
     sharedViewModel: SharedViewModel,
@@ -41,10 +53,10 @@ fun DetailScreen(
     val selectedBook by sharedViewModel.selectedBook.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
 
-    // Charger les détails quand un livre est sélectionné
+    // Load details when a book is selected
     LaunchedEffect(selectedBook) {
         selectedBook?.let { book ->
-            // Ne recharger que si le livre affiché n'est pas déjà le bon
+            // Only reload if displayed book is not already correct
             if (uiState.book?.id != book.id) {
                 viewModel.loadBookDetails(book)
                 viewModel.loadPassagesForBook()
@@ -62,7 +74,7 @@ fun DetailScreen(
             Text(stringResource(R.string.no_book_selected))
         }
     } else {
-        // Afficher le contenu du livre et superposer l'indicateur de chargement si nécessaire
+        // Display book content and overlay loading indicator if necessary
         BookDetailContent(
             book = bookToDisplay,
             mode = mode,
@@ -220,7 +232,7 @@ fun BookDetailContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         if (mode == DetailMode.Collection) {
-            // --- PROGRÈS DE LECTURE ---
+            // --- READING PROGRESS ---
             ReadingProgressCard(
                 book = book,
                 onUpdateProgress = { showProgressDialog = true },
@@ -246,7 +258,7 @@ fun BookDetailContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // --- STATUT DE LECTURE ---
+            // --- READING STATUS ---
             ReadingStatusCard(
                 status = book.status,
                 onUpdateStatus = onUpdateStatus
@@ -254,9 +266,11 @@ fun BookDetailContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // --- NOTE PERSONNELLE (affichée uniquement si le livre est terminé) ---
+            // --- PERSONAL NOTE (displayed only if book is finished) ---
+            val currentPageValue = book.currentPage
+            val totalPagesValue = book.totalPages
             val isBookFinished = book.status == ReadingStatus.FINISHED || 
-                                (book.currentPage != null && book.totalPages != null && book.currentPage!! >= book.totalPages!!)
+                                (currentPageValue != null && totalPagesValue != null && currentPageValue >= totalPagesValue)
             
             if (isBookFinished) {
                 PersonalRatingCard(
@@ -290,7 +304,7 @@ fun BookDetailContent(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // --- PREMIÈRE PHRASE ---
+        // --- FIRST SENTENCE ---
         book.firstSentence?.let { sentence ->
             InfoCard(title = stringResource(R.string.first_sentence_title)) {
                 Text(
@@ -355,7 +369,7 @@ fun BookDetailContent(
             }
         }
 
-        // --- INFORMATIONS DÉTAILLÉES ---
+        // --- DETAILED INFORMATION ---
         InfoCard(title = stringResource(R.string.info_title)) {
             Column {
                 book.isbn?.let { InfoRow(label = stringResource(R.string.isbn_label), value = it) }
