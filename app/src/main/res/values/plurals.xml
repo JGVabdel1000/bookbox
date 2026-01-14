@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Plural strings for French (default) -->
+    <plurals name="votes_count">
+        <item quantity="one">(%1$d vote)</item>
+        <item quantity="other">(%1$d votes)</item>
+    </plurals>
+    
+    <plurals name="pages_format">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
+    </plurals>
+    
+    <plurals name="editions_format">
+        <item quantity="one">%1$d édition</item>
+        <item quantity="other">%1$d éditions</item>
+    </plurals>
+</resources>

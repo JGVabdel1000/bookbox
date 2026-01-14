@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name -->
+    <string name="app_name">LetterBox</string>
+
+    <!-- Navigation -->
+    <string name="nav_search">Search</string>
+    <string name="nav_collection">Collection</string>
+    <string name="nav_scan">Scan</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme_title">Application Theme</string>
+    <string name="settings_language_title">Language</string>
+    <string name="theme_auto">Automatic</string>
+    <string name="theme_auto_desc">Follow phone settings</string>
+    <string name="theme_light">Light Mode</string>
+    <string name="theme_light_desc">Always use light theme</string>
+    <string name="theme_dark">Dark Mode</string>
+    <string name="theme_dark_desc">Always use dark theme</string>
+    <string name="language_french">Français</string>
+    <string name="language_english">English</string>
+
+    <!-- Search Screen -->
+    <string name="no_results">No results found</string>
+
+    <!-- Collection Screen -->
+    <string name="collection_title">My Collection</string>
+    <string name="empty_collection">Your collection is empty</string>
+
+    <!-- Error Messages -->
+    <string name="error">Error</string>
+    <string name="error_loading">Error loading</string>
+    <string name="error_no_internet">No Internet connection</string>
+
+    <!-- Home Screen -->
+    <string name="search_label">Search for a book</string>
+    <string name="search_action">Search</string>
+    <string name="search_icon_desc">Search</string>
+
+    <!-- Results Screen -->
+    <string name="results_for">Results for: "%1$s"</string>
+    <string name="no_book_selected">No book selected</string>
+    <string name="book_cover_desc">Book cover: %1$s</string>
+
+    <!-- Detail Screen -->
+    <string name="loading_details">Loading details...</string>
+    <string name="by_author">By %1$s</string>
+    <string name="rating_format">%1$s / 5</string>
+    <string name="votes_count">(%1$d votes)</string>
+    <string name="in_collection">In collection</string>
+    <string name="add_to_collection_button">Add to collection</string>
+    <string name="page_current">Page %1$s</string>
+    <string name="page_on">of %1$d</string>
+    <string name="progress_percent">%1$d%% completed</string>
+    <string name="no_progress">No progress recorded</string>
+    <string name="reading_progress">Reading Progress</string>
+    <string name="update">Update</string>
+    <string name="share">Share</string>
+    <string name="reading_status_title">Reading Status</string>
+    <string name="status_to_read">To Read</string>
+    <string name="status_reading">Reading</string>
+    <string name="status_finished">Finished</string>
+    <string name="passages_title">Favorite Passages</string>
+    <string name="no_passages">No passages recorded</string>
+    <string name="personal_rating_title">My Rating</string>
+    <string name="personal_rating_desc">Rate this book</string>
+    <string name="page_number">Page %1$d</string>
+    <string name="share_button">Share</string>
+    <string name="delete_button">Delete</string>
+    <string name="add_passage_button">Add a passage</string>
+    <string name="first_sentence_title">First Sentence</string>
+    <string name="description_title">Description</string>
+    <string name="characters_title">Characters</string>
+    <string name="author_bio_title">About the Author</string>
+    <string name="author_photo_desc">Author\'s photo</string>
+    <string name="genres_title">Genres and Themes</string>
+    <string name="info_title">Information</string>
+    <string name="isbn_label">ISBN</string>
+    <string name="published_date_label">Publication Date</string>
+    <string name="publisher_label">Publisher</string>
+    <string name="pages_count_label">Number of Pages</string>
+    <string name="pages_format">%1$d pages</string>
+    <string name="editions_label">Editions</string>
+    <string name="editions_format">%1$d editions</string>
+    <string name="languages_label">Languages</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_update_progress_title">Update Progress</string>
+    <string name="dialog_current_page">Current Page</string>
+    <string name="dialog_total_pages">Total Pages (optional)</string>
+    <string name="dialog_save">Save</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_add_passage_title">Add Favorite Passage</string>
+    <string name="dialog_page_optional">Page (optional)</string>
+    <string name="dialog_excerpt">Quote / Excerpt</string>
+    <string name="dialog_note_optional">Personal Note (optional)</string>
+    <string name="dialog_add">Add</string>
+
+    <!-- Scan Screen -->
+    <string name="camera_permission_required">Camera Permission Required</string>
+    <string name="camera_permission_message">The app needs camera access to scan book barcodes.</string>
+    <string name="allow_camera_access">Allow Camera Access</string>
+    <string name="scan_error_title">Error</string>
+    <string name="retry">Retry</string>
+    <string name="scan_instruction">Scan the book\'s ISBN barcode</string>
+    <string name="camera_init_error">Camera initialization error: %1$s</string>
+
+    <!-- Collection Screen -->
+    <string name="my_collection">My Collection</string>
+    <string name="no_books_in_collection">No books in your collection</string>
+    <string name="search_collection">Search collection</string>
+    <string name="filter_all">All</string>
+    <string name="no_results_filter">No books found with these filters</string>
+
+    <!-- Top Bar -->
+    <string name="back_icon_desc">Back</string>
+    <string name="settings_icon_desc">Settings</string>
+
+    <!-- General -->
+    <string name="star_icon_desc">Rating</string>
+</resources>
